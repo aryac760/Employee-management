@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit patch</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <form action="/employees/edit/<%= employee.id %>?_method=PATCH" method="POST">
+
+    <label>Employee Name</label>
+    <input type="text" name="name" placeholder="Enter new name">
+
+    <label>Employee Email</label>
+    <input type="email" name="email" placeholder="Enter new email">
+
+    <label>Department</label>
+    <input type="text" name="department" placeholder="Enter new department">
+
+    <button type="submit">Update Employee</button>
+
+</form>
+</body>
+</html>

@@ -4,21 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>editEmployee</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <form action="/employees/edit/EMPLOYEE_ID?_method=PUT" method="POST">
+    <form action="/employees/edit/<%= employee.id %>?_method=PUT" method="POST">
+
     <label>Employee Name</label>
-    <input type="text" name="name">
+    <input type="text" name="name" value="<%= employee.name %>">
 
     <label>Employee Email</label>
-    <input type="email" name="email">
+    <input type="email" name="email" value="<%= employee.email %>">
 
     <label>Department</label>
-    <input type="text" name="department">
+    <input type="text" name="department" value="<%= employee.department %>">
 
-    <button type="submit">update employee</button>
+    <button type="submit">Update Employee</button>
 
-    </form>
+</form>
 
 </body>
 </html>
