@@ -6,11 +6,22 @@
     <title>addEmployee</title>
 </head>
 <body>
+
+<form action="/employee/add" method="post">
+
+
     <label>Employee Name</label>
     <input type="text" name="name">
 
     <label>Employee Email</label>
     <input type="email" name="email">
-    
+
+    <label>Department</label>
+    <input type="text" name="department">
+
+    <button type="submit">Add Employee</button>
+</form>
+
+<a href="/employees">View Employees</a>
 </body>
 </html>
