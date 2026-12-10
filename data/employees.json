@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "fouzaaa",
+    "email": "arun@gmail.com",
+    "department": "IT"
+  },
+  {
+    "id": 2,
+    "name": "Rahul",
+    "email": "rahul@gmail.com",
+    "department": "HR"
+  },
+  {
+    "id": 3,
+    "name": "Arya c",
+    "email": "arya908510@gmail.com",
+    "department": "IT"
+  }
+]

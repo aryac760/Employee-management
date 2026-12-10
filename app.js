@@ -1,14 +1,24 @@
 const express= require("express");
-const employees = require("./data/employees");
 const session = require("express-session");
 const auth = require("./middleware/auth");
 const fs = require("fs");
+
 require("dotenv").config();
 
 const app= express();
 const logger = require("./middleware/logger");
 const path = require("path");
-app.use(express.static("public"));
+
+const employeesFile = path.join(__dirname, "data", "employees.json");
+
+const getEmployees = () => {
+    return JSON.parse(fs.readFileSync(employeesFile, "utf8"));
+};
+
+const saveEmployees = (employees) => {
+    fs.writeFileSync(employeesFile, JSON.stringify(employees, null, 2));
+};
+
 
 app.set("view engine","ejs");
 app.use(express.static(path.join(__dirname, "public")));
@@ -16,7 +26,7 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({extended:true}));
 
 app.use(session({
-    secret: "mysecretkey",
+    secret: process.env.SESSION_SECRET|| "mysecretkey",
     resave: false,
     saveUninitialized: false
 }));
@@ -40,7 +50,7 @@ app.post("/login", (req, res) => {
 
         req.session.user = username;
 
-        res.redirect("/");
+       res.redirect("/dashboard");
 
     } else {
         res.send("Invalid username or password");
@@ -57,13 +67,17 @@ app.get("/logout", (req, res) => {
         res.redirect("/login");
     });
 });
+app.get("/dashboard", auth, (req, res) => {
+    res.render("dashboard");
+});
 
 
-app.get("/",(req,res)=>{
+app.get("/",auth,(req,res)=>{
     res.render("home");
 });
 
 app.get("/employees", auth, (req, res) => {
+    const employees = getEmployees();
     res.render("employees", { employees });
 });
 
@@ -72,6 +86,8 @@ app.get("/employees/add", (req, res) => {
 });
 
 app.post("/employees/add",(req,res)=>{
+    const employees = getEmployees();
+
     const newEmployee ={
         id: employees.length + 1,
         name: req.body.name,
@@ -81,11 +97,14 @@ app.post("/employees/add",(req,res)=>{
     };
 
     employees.push(newEmployee);
+    saveEmployees(employees);
 
     res.redirect("/employees");
 });
 
 app.get("/employees/edit/:id", (req, res) => {
+      
+    const employees = getEmployees();
 
     const id = Number(req.params.id);
 
@@ -99,7 +118,10 @@ app.get("/employees/edit/:id", (req, res) => {
 
 });
 app.get("/employees/patch/:id", (req, res) => {
+    const employees = getEmployees();
     const id = Number(req.params.id);
+    console.log("id:",id)
+
 
     const employee = employees.find(emp => emp.id === id);
 
@@ -111,8 +133,11 @@ app.get("/employees/patch/:id", (req, res) => {
 });
 app.put("/employees/edit/:id",(req,res)=>{
 
-    const id=Number(req.params.id);
+    const employees = getEmployees();
 
+
+    const id=Number(req.params.id);
+    
     const employee=employees.find(emp => emp.id === id);
 
     if(employee) {
@@ -120,15 +145,15 @@ app.put("/employees/edit/:id",(req,res)=>{
         employee.email=req.body.email,
         employee.department=req.body.department;
 
+        saveEmployees(employees);
         res.redirect("/employees");
     }else{
         res.status(404).send("Employee not found");
     }
 });
-app.patch("/employees/edit/:id",(req,res)=>{
-    
-    
+app.patch("/employees/edit/:id", (req, res) => {
 
+    const employees = getEmployees();
     const id = Number(req.params.id);
 
     const employee = employees.find(emp => emp.id === id);
@@ -147,21 +172,26 @@ app.patch("/employees/edit/:id",(req,res)=>{
             employee.department = req.body.department;
         }
 
+        saveEmployees(employees);
         res.redirect("/employees");
 
     } else {
         res.status(404).send("Employee not found");
     }
-
 });
+
 app.delete("/employees/delete/:id", (req, res) => {
 
+    const employees = getEmployees();
     const id = Number(req.params.id);
 
     const index = employees.findIndex(emp => emp.id === id);
 
     if (index !== -1) {
         employees.splice(index, 1);
+
+        saveEmployees(employees);
+
         res.redirect("/employees");
     } else {
         res.status(404).send("Employee not found");

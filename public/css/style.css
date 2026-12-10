@@ -7,7 +7,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
+    background-color: white;
     color: #333;
     padding: 30px;
 }
@@ -80,7 +80,7 @@ button {
 }
 
 button:hover {
-    background-color: #1d4ed8;
+    background-color: #000000;
 }
 
 /* Employee Details */
@@ -91,4 +91,15 @@ button:hover {
     max-width: 500px;
     border-radius: 8px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+
+
+.logout {
+    background: #dc2626;
+}
+
+.logout:hover {
+    background: #b91c1c;
 }
